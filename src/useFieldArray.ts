@@ -14,7 +14,7 @@ import copyPropertyDescriptors from './copyPropertyDescriptors'
 // Users who need additional meta (e.g. touched, dirty) should pass subscription explicitly.
 const defaultSubscription: FieldSubscription = { length: true, value: true, error: true }
 
-const useFieldArray = (
+const useFieldArray = <FieldValue = any>(
   name: string,
   {
     subscription = defaultSubscription,
@@ -22,8 +22,8 @@ const useFieldArray = (
     initialValue,
     isEqual = defaultIsEqual,
     validate: validateProp
-  }: UseFieldArrayConfig = {}
-): FieldArrayRenderProps => {
+  }: UseFieldArrayConfig<FieldValue> = {}
+): FieldArrayRenderProps<FieldValue> => {
   const form = useForm('useFieldArray')
 
   const formMutators = form.mutators as unknown as Mutators
