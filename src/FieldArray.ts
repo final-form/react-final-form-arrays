@@ -14,7 +14,7 @@ const versions = {
   'react-final-form-arrays': version
 }
 
-const FieldArray = ({
+const FieldArray = <FieldValue = any>({
   name,
   subscription,
   defaultValue,
@@ -22,8 +22,8 @@ const FieldArray = ({
   isEqual,
   validate,
   ...rest
-}: FieldArrayProps) => {
-  const { fields, meta } = useFieldArray(name, {
+}: FieldArrayProps<FieldValue>) => {
+  const { fields, meta } = useFieldArray<FieldValue>(name, {
     subscription,
     defaultValue,
     initialValue,

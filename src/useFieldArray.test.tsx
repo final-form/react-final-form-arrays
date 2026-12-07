@@ -5,6 +5,7 @@ import arrayMutators from 'final-form-arrays'
 import { ErrorBoundary } from './testUtils'
 import { Form, useField } from 'react-final-form'
 import useFieldArray from './useFieldArray'
+import { FieldArrayRenderProps } from './types'
 
 const onSubmitMock = (values: any) => {}
 
@@ -58,6 +59,28 @@ describe('FieldArray', () => {
     expect(spy).toHaveBeenCalledTimes(3) // 2 initial + 1 after push
     expect(spy.mock.calls[2][0].fields.length).toBe(1)
     expect(spy.mock.calls[2][0].fields.value).toEqual(['bob'])
+  })
+
+  it('should type the items and update one through fields.update', () => {
+    let fields: FieldArrayRenderProps<{ name: string }>['fields'] | undefined
+    const MyFieldArray = () => {
+      fields = useFieldArray<{ name: string }>('people').fields
+      return null
+    }
+    render(
+      <Form
+        onSubmit={onSubmitMock}
+        mutators={arrayMutators as any}
+        initialValues={{ people: [{ name: 'bob' }, { name: 'alice' }] }}
+        subscription={{}}
+      >
+        {() => <MyFieldArray />}
+      </Form>
+    )
+
+    act(() => fields?.update(1, { name: 'carol' }))
+
+    expect(fields?.value).toEqual([{ name: 'bob' }, { name: 'carol' }])
   })
 
   it('should not call validator when no validate prop is provided', () => {

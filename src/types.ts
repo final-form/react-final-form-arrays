@@ -22,20 +22,21 @@ interface Meta {
   [key: string]: any // Allow additional properties
 }
 
-export interface FieldArrayRenderProps {
+export interface FieldArrayRenderProps<FieldValue = any> {
   fields: {
     forEach: (iterator: (name: string, index: number) => void) => void
-    insert: (index: number, value: any) => void
+    insert: (index: number, value: FieldValue) => void
     map: <T>(iterator: (name: string, index: number) => T) => T[]
     move: (from: number, to: number) => void
     name: string
-    pop: () => any
-    push: (value: any) => void
-    remove: (index: number) => any
-    shift: () => any
+    pop: () => FieldValue | undefined
+    push: (value: FieldValue) => void
+    remove: (index: number) => FieldValue | undefined
+    shift: () => FieldValue | undefined
     swap: (indexA: number, indexB: number) => void
-    unshift: (value: any) => void
-    value: any[]
+    unshift: (value: FieldValue) => void
+    update: (index: number, value: FieldValue) => void
+    value: FieldValue[]
     length: number
   }
   meta: Meta
@@ -47,13 +48,13 @@ export interface RenderableProps<T> {
   render?: (props: T) => React.ReactNode
 }
 
-export interface UseFieldArrayConfig {
+export interface UseFieldArrayConfig<FieldValue = any> {
   subscription?: FieldSubscription
-  defaultValue?: any
-  initialValue?: any
-  isEqual?: (a: any[], b: any[]) => boolean
-  validate?: (value: any[] | undefined, allValues: Record<string, unknown>, meta: FieldState | undefined) => any | undefined
+  defaultValue?: FieldValue[]
+  initialValue?: FieldValue[]
+  isEqual?: (a: FieldValue[], b: FieldValue[]) => boolean
+  validate?: (value: FieldValue[] | undefined, allValues: Record<string, unknown>, meta: FieldState | undefined) => any | undefined
 }
 
-export type FieldArrayProps = { name: string } & UseFieldArrayConfig &
-  RenderableProps<FieldArrayRenderProps> 
+export type FieldArrayProps<FieldValue = any> = { name: string } & UseFieldArrayConfig<FieldValue> &
+  RenderableProps<FieldArrayRenderProps<FieldValue>> 
